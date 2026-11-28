@@ -59,8 +59,8 @@ public final class DatagenModelBuilder {
     }
 
     /**
-     * Registers the item's model to use its existing model location. Assumes that a suitable model for the item is already available or
-     * generated elsewhere.
+     * Registers the item's model to use its existing model location. Assumes that a suitable model for the item is already
+     * available or generated elsewhere.
      *
      * @param modelGenerator the generator used to register the item model
      * @param item the item to register the model for
