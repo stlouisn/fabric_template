@@ -1,4 +1,4 @@
-package dev.mod_iddatagen.builder;
+package dev.mod_id.datagen.builder;
 
 import java.util.HashSet;
 import java.util.Set;
