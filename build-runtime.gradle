@@ -30,6 +30,13 @@ dependencies {
     runtimeOnly("maven.modrinth:FQgc8dib:${diagonal_walls_version}")
 }
 
+// Dyed Flames
+dependencies {
+    runtimeOnly("maven.modrinth:QAGBst4M:${puzzles_version}")
+    runtimeOnly("maven.modrinth:ohNO6lps:${forge_config_version}")
+    runtimeOnly("maven.modrinth:66H5fc9R:${dyed_flames_version}")
+}
+
 // Inline Tooltips
 dependencies {
     runtimeOnly("maven.modrinth:TVOgzXyj:${inline_tooltips_version}")
