@@ -1,5 +1,6 @@
-package dev.mod_id.datagen.builder;
+package dev.mod_iddatagen.builder;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -234,6 +235,8 @@ public abstract class DatagenItemTagBuilder extends FabricTagsProvider.ItemTagsP
         BlockTags.WOLVES_SPAWNABLE_ON
     );
 
+    private final Set<TagKey<Block>> ignoredBlockTags = new HashSet<>(IGNORED_BLOCK_TAGS);
+
     private final DatagenBlockTagBuilder blockTagProvider;
 
     protected DatagenItemTagBuilder(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture, DatagenBlockTagBuilder blockTagProvider) {
@@ -241,12 +244,30 @@ public abstract class DatagenItemTagBuilder extends FabricTagsProvider.ItemTagsP
         this.blockTagProvider = blockTagProvider;
     }
 
+    /**
+     * Prevents a block tag from being mirrored to an item tag with the same location. Call this from the provider
+     * constructor.
+     */
+    protected final void ignoreBlockTag(TagKey<Block> tag) {
+        ignoredBlockTags.add(tag);
+    }
+
+    /**
+     * Prevents multiple block tags from being mirrored to item tags with the same locations. Call this from the provider
+     * constructor.
+     */
+    @SafeVarargs
+    protected final void ignoreBlockTags(TagKey<Block>... tags) {
+        for (TagKey<Block> tag : tags)
+            ignoreBlockTag(tag);
+    }
+
     protected abstract void addItemTags(HolderLookup.Provider provider);
 
     @Override
     protected final void addTags(HolderLookup.Provider provider) {
         for (TagKey<Block> blockTag : blockTagProvider.declaredTags()) {
-            if (IGNORED_BLOCK_TAGS.contains(blockTag)) {
+            if (ignoredBlockTags.contains(blockTag)) {
                 continue;
             }
             final TagKey<Item> itemTag = TagKey.create(Registries.ITEM, blockTag.location());
