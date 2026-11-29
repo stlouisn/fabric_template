@@ -270,7 +270,7 @@ def conditionalDatagenRecipeProviderRule = { spec ->
             return text
         }
         return text
-            .replaceAll(/(?s)([ \t]*)(createShapedRecipe\(AllBlocks\.ROSE_QUARTZ_LAMP,\s*RecipeCategory\.REDSTONE,\s*builder\s*->\s*builder)(.*?)\);/) { Object[] args ->
+            .replaceAll(/(?s)([ \t]*)(createShapedRecipe\([^;]*?builder\s*->\s*builder)(.*?)\);/) { Object[] args ->
                 def indent = args[1]
                 def prefix = args[2].replaceAll(/[\r\n]+[ \t]*/, " ")
                 def chain = args[3].replaceAll(/[\r\n]+[ \t]*/, " ")
