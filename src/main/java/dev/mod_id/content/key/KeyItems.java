@@ -1,6 +1,6 @@
 package dev.mod_id.content.key;
 
-import static dev.mod_id.util.Constants.resourceLocation;
+import static dev.mod_id.Constants.resourceLocation;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
