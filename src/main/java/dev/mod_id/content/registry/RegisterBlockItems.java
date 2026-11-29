@@ -43,7 +43,7 @@ public final class RegisterBlockItems {
     /**
      * Registers a block and its corresponding BlockItem using its BlockItemId, factory, and block properties.
      */
-    private static Block register(BlockItemId id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties blockProperties) {
+    private static <T extends Block> T register(BlockItemId id, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties blockProperties) {
         final Item.Properties itemProperties = new Item.Properties().useBlockDescriptionPrefix();
         return register(id, factory, blockProperties, itemProperties);
     }
@@ -60,15 +60,15 @@ public final class RegisterBlockItems {
     /**
      * Registers a block using the given key, factory, and block properties.
      */
-    private static Block registerBlock(ResourceKey<Block> key, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
-        return Blocks.register(key, factory, properties);
+    private static <T extends Block> T registerBlock(ResourceKey<Block> key, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties) {
+        return (T) Blocks.register(key, factory::apply, properties);
     }
 
     /**
      * Registers an item using the given key, factory, and item properties.
      */
     private static void registerItem(ResourceKey<Item> key, Function<Item.Properties, Item> factory, Item.Properties properties) {
-        final Item item = factory.apply(properties.setId(key));
+        Item item = factory.apply(properties.setId(key));
         if (item instanceof BlockItem blockItem) {
             blockItem.registerBlocks(Item.BY_BLOCK, item);
         }
