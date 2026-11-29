@@ -141,29 +141,14 @@ def conditionalDatagenBlockTagProviderRule = { spec ->
             .replaceAll(/(?m)^([ \t]*)(.*)$/) { Object[] args ->
                 def indent = args[1]
                 def line = args[2]
-                def addTagCount = line.findAll(/\.addTag\(/).size()
-                if (addTagCount < 2) {
+                def chainMethodPattern = /\)\s*\.(?:addOptionalTag|addOptional|addAll|addTag|add|forceAddTag)\(/
+                if (!(line =~ chainMethodPattern)) {
                     return args[0]
                 }
-                return indent + line.replaceAll(/\)\s*\.addTag\(/, ')' + '\n' + indent + indent3 + '.addTag(')
-            }
-            .replaceAll(/(?m)^([ \t]*)(.*)$/) { Object[] args ->
-                def indent = args[1]
-                def line = args[2]
-                def keyBlocksCount = line.findAll(/KeyBlocks\./).size()
-                if (keyBlocksCount < 2) {
-                    return args[0]
-                }
-                return indent + line.replaceAll(/\s*KeyBlocks\./, '\n' + indent + indent3 + 'KeyBlocks.')
-            }
-            .replaceAll(/(?m)^([ \t]*)(.*)$/) { Object[] args ->
-                def indent = args[1]
-                def line = args[2]
-                def keyBlockItemsCount = line.findAll(/KeyBlockItems\./).size()
-                if (keyBlockItemsCount < 2) {
-                    return args[0]
-                }
-                return indent + line.replaceAll(/\s*KeyBlockItems\./, '\n' + indent + indent3 + 'KeyBlockItems.')
+                return indent + line
+                    .replaceAll(/\)\s*\.(addOptionalTag|addOptional|addAll|addTag|add|forceAddTag)\(/) { Object[] match ->
+                        ')' + '\n' + indent3 + '.' + match[1] + '('
+                    }
             }
     }
 }
