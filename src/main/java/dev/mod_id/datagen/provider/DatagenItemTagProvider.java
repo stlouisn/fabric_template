@@ -11,6 +11,7 @@ public final class DatagenItemTagProvider extends DatagenItemTagBuilder {
 
     public DatagenItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture, DatagenBlockTagProvider blockTagProvider) {
         super(output, completableFuture, blockTagProvider);
+        ignoreBlockTag(TagBlocks.NO_COOKING_CAMPFIRES);
     }
 
     @Override
