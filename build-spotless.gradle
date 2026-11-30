@@ -63,9 +63,9 @@ def conditionalMixinRule = { spec ->
         }
         return text
             .replaceAll(/(?m)(?<!@IfModLoaded\(|@Local\(|@Mixin\()(args|argsOnly|at|cancellable|index|method|name|ordinal|remap|shift|slice|target|value)\s*=\s{1,}(?!\=)/, '\n' + indent2 + '$1 = ')
-            .replaceAll(/(?s)(@At\()([\s\S]*?)(\)\))/) {
-                match, start, body, end -> def formattedBody = body.replaceAll(/(?m)^([ \t]*)(args|argsOnly|name|opcode|ordinal|shift|target|value) = /, indent3 + '$2 = ')
-                    start + formattedBody + end
+            .replaceAll(/(?s)(@At\()([\s\S]*?)(\)(?=[ \t]*[,)]))/) { match, start, body, end ->
+                def formattedBody = body.replaceAll(/(?m)^([ \t]*)(args|argsOnly|name|opcode|ordinal|shift|target|value) = /, indent3 + '$2 = ')
+                start + formattedBody + end
             }
             .replaceAll(/(?m)^([ \t]*)@Nullable[ \t]+(@Shadow(?:\([^)]*\))?)/, '$1@Nullable\n$1$2')
             .replaceAll(/(?m)^([ \t]*)@Unique[ \t]+(@(?:Nullable|NonNull))[ \t]+(default|private|protected|public)\b/, '$1@Unique\n$1$2\n$1$3')
