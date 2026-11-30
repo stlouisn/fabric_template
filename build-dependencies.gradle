@@ -73,6 +73,11 @@ dependencies {
     implementation("com.terraformersmc:modmenu:${modmenu_version}")
 }
 
+// Shifting Wares
+dependencies {
+    implementation( "maven.modrinth:jD7tenmB:${shiftingwares_version}" )
+}
+
 // Sodium
 dependencies {
     implementation("maven.modrinth:AANobbMI:${sodium_version}")
@@ -87,6 +92,11 @@ dependencies {
 // Trinkets
 dependencies {
     implementation("maven.modrinth:XaT8sLP6:${trinkets_version}")
+}
+
+// Villager Config
+dependencies {
+    implementation( "maven.modrinth:OClpEDe3:${villagerconfig_version}" )
 }
 
 // Waystones
