@@ -33,6 +33,7 @@ dependencies {
 
 // Beautify
 dependencies {
+    runtimeOnly("maven.modrinth:9s6osm5g:${cloth_config_version}")
     implementation("maven.modrinth:DhSSvaxs:${beautify_version}")
 }
 
