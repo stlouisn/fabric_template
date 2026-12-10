@@ -1,6 +1,6 @@
 # Minecraft 26.3 -> 26.4 Mod Migration Primer
 
-This is a high level, non-exhaustive overview on how to migrate your mod from 26.3 to 26.4. This does not look at any specific mod loader, just the changes to the vanilla classes. All provided names use the official mojang mappings. You can find the [changelog here](./changelog.md).
+This is a high level, non-exhaustive overview on how to migrate your mod from 26.3 to 26.4. This does not look at any specific mod loader, just the changes to the vanilla classes. All provided names use the official mojang mappings. You can find the [changelog here](primer_26.4_changelog.md).
 
 This primer is licensed under the [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0/), so feel free to use it as a reference and leave a link so that other readers can consume the primer.
 
@@ -370,7 +370,7 @@ public static RenderPipeline example(ExampleParameters parameters) {
         // A function to construct a render pipeline from the parameters.
         // In this example, the input would the object we passed in.
         (ExampleParameters params) -> RenderPipeline.builder(IMPROVED_FOG_SNIPPET)
-            .withLocation(Identifier.withNamespaceAndPath("examplemod", "example_" + Boolean.toString(params.value())))
+            .withLocation(Identifier.withNamespaceAndPath("examplemod", "example_" + params.value()))
             .build()
     );
 }
@@ -524,7 +524,7 @@ To better support the widget style, `Slot`s now must specify a `Slot$Section` in
 public class ExampleMenu extends AbstractContainerMenu {
 
     public ExampleMenu(int containerId, Inventory inventory, Container container) {
-        super(...);
+        super(...)
         // ...
 
         // Add the slots
@@ -818,7 +818,7 @@ public class RarityArgument extends StringRepresentableArgument<Rarity> {
     private static final RarityArgument INSTANCE = new RarityArgument();
     public static final SerializableArgument.Type<RarityArgument> TYPE =
         SerializableArgument.singletonType(INSTANCE);
-    
+
     // The constructor can be private as the argument is always created
     // through its type.
     private RarityArgument() {
@@ -900,7 +900,7 @@ public class SuggestItemModels implements SerializableCustomSuggestion {
     private static final SuggestItemModels INSTANCE = new SuggestItemModels();
     public static final SerializableCustomSuggestion.Type<SuggestItemModels> TYPE =
         SerializableCustomSuggestion.singletonType(INSTANCE);
-    
+
     // The constructor can be private as the suggestion is always created
     // through its type.
     private SuggestItemModels() {}
@@ -981,7 +981,7 @@ public class DropAllDispenseBehavior implements DispenseBehavior {
     // `MapCodec#unit` to construct the type for the behavior.
     public static final DropAllDispenseBehavior INSTANCE = new DropAllDispenseBehavior();
     public static final MapCodec<DropAllDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
-    
+
     // The constructor can be private as it contains no arguments
     // and we construct a static instance to use.
     private DropAllDispenseBehavior() {}
