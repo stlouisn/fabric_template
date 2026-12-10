@@ -1,4 +1,4 @@
-![Dungeon Config Header](https://cdn.modrinth.com/data/cached_images/bbf8120d04bf4b0ecfc57cbd7a0ae051bf8ede16.png)
+# Dungeon Config
 
 **A config library for Fabric and NeoForge mods, with a Minecraft Dungeons style settings screen built in.**
 
