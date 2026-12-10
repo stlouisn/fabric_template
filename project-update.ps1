@@ -63,6 +63,7 @@ function DownloadProjectFiles {
         ".idea\inspectionProfiles\Project_Default.xml"
         ".idea\betterCommentsSettings.xml"
         "copilot\coding.md"
+        "dungeon_config_readme.md"
         "copilot\efficiency_audit.md"
         "copilot\generate_javadoc.md"
         "copilot\update_mod.md"
