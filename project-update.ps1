@@ -66,6 +66,8 @@ function DownloadProjectFiles {
         "copilot\dungeon_config_readme.md"
         "copilot\efficiency_audit.md"
         "copilot\generate_javadoc.md"
+        "copilot\primer_26.4_changelog.md"
+        "copilot\primer_26.4_index.md"
         "copilot\update_mod.md"
         ".editorconfig"
         ".gitattributes"
