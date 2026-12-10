@@ -1,6 +1,6 @@
 # Minecraft Mod Migration
 
-Update this mod in carefully verified stages. Before making changes, inspect the project structure, build files, source sets, and dependency declarations. Do not assume that “Minecraft Fabric 26.3” is a valid or supported target version: check the project’s existing configuration and available version settings, and ask me to clarify if the target is ambiguous or unsupported.
+Update this mod in carefully verified stages. Before making changes, inspect the project structure, build files, source sets, and dependency declarations. Do not assume that “Minecraft Fabric 26.4” is a valid or supported target version: check the project’s existing configuration and available version settings, and ask me to clarify if the target is ambiguous or unsupported.
 
 ## Stage 1: Remove Forge and NeoForge
 
@@ -37,7 +37,7 @@ After I confirm Stage 2, combine the `common` and `fabric` code into a standard 
 
 ## Stage 4: Update the Minecraft/Fabric Target
 
-Only after I confirm Stage 3, update the project to the confirmed Minecraft 26.3 target and compatible Fabric tooling and dependencies.
+Only after I confirm Stage 3, update the project to the confirmed Minecraft 26.4 target and compatible Fabric tooling and dependencies.
 
 - Ask me before making any dependency changes that I have not already approved.
 - Run the available checks and report the results.

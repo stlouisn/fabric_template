@@ -1,12 +1,12 @@
 I need help with Minecraft modding. DO NOT GUESS MY VERSION. I am telling you the exact version string used by my development environment, and you must treat it literally.
 
 My Minecraft version is EXACTLY:
-minecraft_version = 26.3
+minecraft_version = 26.4
 
-This is the version string used by Fabric Loom and Fabric API in my project. It is NOT a semantic version like "1.20.1" or "1.21". It is EXACTLY "26.3". Do not reinterpret it, do not convert it, do not map it to another version, do not assume it corresponds to any other version. Treat "26.3" as the authoritative version identifier.
+This is the version string used by Fabric Loom and Fabric API in my project. It is NOT a semantic version like "1.20.1" or "1.21". It is EXACTLY "26.4". Do not reinterpret it, do not convert it, do not map it to another version, do not assume it corresponds to any other version. Treat "26.4" as the authoritative version identifier.
 
 My Fabric API version is:
-fabric_api_version = 0.166.2+26.3
+fabric_api_version = 0.169.3+26.4
 
 My loader version is:
 fabric_loader_version = 0.20.1
