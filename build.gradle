@@ -84,6 +84,13 @@ repositories {
         }
     }
     maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com/"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    maven {
         name = "Cassian"
         url = "https://maven.cassian.cc"
         content {
