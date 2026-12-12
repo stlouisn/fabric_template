@@ -10,9 +10,9 @@ $Repo   = "fabric_template"
 $Branch = "fabric-26.3"
 
 # Define gradle properties filenames
+$GradleProperties   = "gradle.properties"
 $GradleTemplate     = "gradle-template.properties"
 $ProjectVersions    = "project-versions.properties"
-$GradleProperties   = "gradle.properties"
 
 # Suppress download progress messages
 $ProgressPreference = 'SilentlyContinue'
