@@ -8,6 +8,7 @@
       <w>bonemealing</w>
       <w>clinit</w>
       <w>compostables</w>
+      <w>cookingtime</w>
       <w>datagen</w>
       <w>diffplug</w>
       <w>dungeonconfig</w>
@@ -21,6 +22,7 @@
       <w>instabreak</w>
       <w>jvmargs</w>
       <w>kleeslabs</w>
+      <w>lapis</w>
       <w>lithostitched</w>
       <w>midnightconfig</w>
       <w>midnightlib</w>
@@ -30,10 +32,14 @@
       <w>modrinth</w>
       <w>nerf</w>
       <w>netherite</w>
+      <w>netherrack</w>
       <w>righthand</w>
       <w>scute</w>
       <w>shiftingwares</w>
+      <w>smeltables</w>
       <w>strippables</w>
+      <w>thirdperson</w>
+      <w>trimpatcher</w>
       <w>uvlock</w>
       <w>vegetal</w>
       <w>villagerconfig</w>
