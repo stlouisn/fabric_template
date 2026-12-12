@@ -32,7 +32,7 @@ dependencies {
 
 // Dungeon Config
 dependencies {
-    implementation(localRuntime("curse.maven:dungeon-config-1745540:${dungeon_config_version}"))
+    implementation("curse.maven:dungeon-config-1745540:${dungeon_config_version}")
 }
 
 // Ecologics
