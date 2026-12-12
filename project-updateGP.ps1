@@ -1,11 +1,25 @@
-# Define gradle properties filenames
-$GradleProperties   = "gradle.properties"
-$GradleTemplate     = "gradle-template.properties"
-$ProjectVersions    = "project-versions.properties"
+## Forcefully terminate all java.exe processes silently
+Stop-Process -Name "java" -Force -ErrorAction SilentlyContinue
+
+# Define the Gradle properties file path
+$GradleProperties = Join-Path $PSScriptRoot "gradle.properties"
+
+# Define the Gradle template file path
+$GradleTemplate = Join-Path $PSScriptRoot "gradle-template.properties"
+if (-not (Test-Path $GradleTemplate)) {
+    throw "Gradle template properties file not found: $GradleTemplate"
+}
+
+# Define the project versions file path
+$ProjectVersions = Join-Path $PSScriptRoot "project-versions.properties"
+if (-not (Test-Path $ProjectVersions)) {
+    throw "Project versions properties file not found: $ProjectVersions"
+}
 
 # Build gradle properties
 try {
-    Write-Host "Combining '$GradleTemplate' and '$ProjectVersions' into '$GradleProperties'" -ForegroundColor Yellow
+    Write-Host
+    Write-Host "Combining '$(Split-Path -Leaf $GradleTemplate)' and '$(Split-Path -Leaf $ProjectVersions)' into '$(Split-Path -Leaf $GradleProperties)'" -ForegroundColor Yellow
     Get-Content -Path $GradleTemplate -ErrorAction Stop | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
     Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
     Get-Content -Path $ProjectVersions -ErrorAction Stop | Add-Content -Path $GradleProperties -ErrorAction Stop
@@ -15,5 +29,7 @@ try {
     throw "Script execution stopped because required property files could not be processed."
 }
 
+# Display script result
 Write-Host
 Write-Host "Generated '$GradleProperties' successfully." -ForegroundColor Green
+Write-Host
