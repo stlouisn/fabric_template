@@ -130,19 +130,22 @@ if (file("src/main/resources/${archives_base_name}.mixins.json").exists() || fil
     }
 }
 
-// Build Dependencies
-if (file("build-dependencies.gradle").exists()) {
-    apply from: "build-dependencies.gradle"
-}
+if (project_name.toString() != "Fabric Template") {
 
-// Runtime Dependencies
-if (file("build-runtime.gradle").exists()) {
-    apply from: "build-runtime.gradle"
-}
+    // Build Dependencies
+    if (file("build-dependencies.gradle").exists()) {
+        apply from: "build-dependencies.gradle"
+    }
 
-// Spotless Config
-if (file("build-spotless.gradle").exists()) {
-    apply from: "build-spotless.gradle"
+    // Runtime Dependencies
+    if (file("build-runtime.gradle").exists()) {
+        apply from: "build-runtime.gradle"
+    }
+
+    // Spotless Config
+    if (file("build-spotless.gradle").exists()) {
+        apply from: "build-spotless.gradle"
+    }
 }
 
 idea {
