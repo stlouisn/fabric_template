@@ -7,7 +7,7 @@ dependencies {
 
 // RRV
 dependencies {
-    compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}")
+    compileOnly("maven.modrinth:5VolwT6c:${rrv_version}")
 }
 
 // ------------------------------------------------------------------------------------------
