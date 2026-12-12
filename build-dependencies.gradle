@@ -19,9 +19,10 @@ dependencies {
 
 // ------------------------------------------------------------------------------------------
 
-// Create
+// Beautify
 dependencies {
-    implementation(files(rootProject.file("../minecraft_create/build/libs/_custom_create-26.2-fabric-6.0.9.jar")))
+    runtimeOnly("maven.modrinth:9s6osm5g:${cloth_config_version}")
+    implementation("maven.modrinth:DhSSvaxs:${beautify_version}")
 }
 
 // Create
@@ -29,12 +30,9 @@ dependencies {
     implementation("maven.modrinth:dKvj0eNn:${create_version}")
 }
 
-// ------------------------------------------------------------------------------------------
-
-// Beautify
+// Dungeon Config
 dependencies {
-    runtimeOnly("maven.modrinth:9s6osm5g:${cloth_config_version}")
-    implementation("maven.modrinth:DhSSvaxs:${beautify_version}")
+    implementation("curse.maven:dungeon-config-1745540:${dungeon_config_file_id}")
 }
 
 // Ecologics
