@@ -86,6 +86,7 @@ function DownloadProjectFiles {
         "gradlew"
         "gradlew.bat"
         "project-build.ps1"
+        "project-deleteTags.ps1"
         "project-fileStructure.ps1"
         "project-genSources.ps1"
         "project-runClient.ps1"

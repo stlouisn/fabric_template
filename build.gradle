@@ -116,7 +116,7 @@ if (recipe_viewer == "jei") {
 // Reliable Recipe Viewer
 if (recipe_viewer == "rrv") {
     dependencies {
-        localRuntime( "cc.cassian.rrv:reliable-recipe-viewer-fabric:${rrv_version}" )
+        localRuntime("maven.modrinth:5VolwT6c:${rrv_version}")
     }
 }
 
