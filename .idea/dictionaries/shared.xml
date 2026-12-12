@@ -7,6 +7,7 @@
       <w>bonemeal</w>
       <w>bonemealing</w>
       <w>clinit</w>
+      <w>compostables</w>
       <w>datagen</w>
       <w>diffplug</w>
       <w>dungeonconfig</w>
@@ -16,9 +17,12 @@
       <w>fabricloader</w>
       <w>fabrishot</w>
       <w>farmersdelight</w>
+      <w>firstperson</w>
+      <w>instabreak</w>
       <w>jvmargs</w>
       <w>kleeslabs</w>
       <w>lithostitched</w>
+      <w>midnightconfig</w>
       <w>midnightlib</w>
       <w>minecraft</w>
       <w>mixinextras</w>
@@ -26,9 +30,14 @@
       <w>modrinth</w>
       <w>nerf</w>
       <w>netherite</w>
+      <w>righthand</w>
       <w>scute</w>
       <w>shiftingwares</w>
+      <w>strippables</w>
+      <w>uvlock</w>
+      <w>vegetal</w>
       <w>villagerconfig</w>
+      <w>worldgen</w>
       <w>yacl</w>
     </words>
   </dictionary>
