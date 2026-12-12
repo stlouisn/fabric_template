@@ -58,11 +58,20 @@ function DownloadProjectFiles {
     $DictionariesDirectory = ".idea/dictionaries"
     New-Item -ItemType Directory -Path $DictionariesDirectory -Force | Out-Null
 
+    $SharedDictionary = ".idea/dictionaries/shared.xml"
+
+    # Allow the shared dictionary to be overwritten
+    if (Test-Path -Path $SharedDictionary) {
+        (Get-Item -Path $SharedDictionary).IsReadOnly = $false
+    }
+
     # List of files to download
     $FilesToDownload = @(
+        ".idea\dictionaries\shared.xml"
         ".idea\inspectionProfiles\Project_Default.xml"
         ".idea\betterCommentsSettings.xml"
         "copilot\coding.md"
+        "copilot\dungeon_config_readme.md"
         "copilot\efficiency_audit.md"
         "copilot\generate_javadoc.md"
         "copilot\update_mod.md"
@@ -95,6 +104,9 @@ function DownloadProjectFiles {
         }
     }
     Write-Host
+
+    # Protect the shared dictionary from accidental edits
+    (Get-Item -Path $SharedDictionary).IsReadOnly = $true
 }
 
 function DownloadAPIFiles {
