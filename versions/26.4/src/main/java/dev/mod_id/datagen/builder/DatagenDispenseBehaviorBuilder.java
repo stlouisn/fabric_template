@@ -12,8 +12,6 @@ public abstract class DatagenDispenseBehaviorBuilder extends FabricDynamicRegist
         super(output, registriesFuture);
     }
 
-
-
     @Override
     public String getName() {
         return "Dispense Behaviors Provider";
