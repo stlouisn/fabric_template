@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 
 public final class KeyItems {
 
-    public static final ResourceKey<Item> ITEM = create("item");
+    public static final ResourceKey<Item> ITEM_ID = create("item");
 
     /**
      * Creates an Item ResourceKey using the mod's resource location for the given path.

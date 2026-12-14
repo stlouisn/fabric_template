@@ -10,30 +10,27 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class RegisterBlockItems {
 
-    public static final Block WITHERED_BONE_BLOCK = register(
-        KeyBlockItems.WITHERED_BONE_BLOCK, RotatedPillarBlock::new,
-        BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.XYLOPHONE)
-            .mapColor(MapColor.COLOR_BLACK)
-            .requiresCorrectToolForDrops()
-            .sound(SoundType.BONE_BLOCK)
-            .strength(2.0F));
-
-    public static final Block CATTAIL = register(
-        KeyBlockItems.CATTAIL, CattailBlock::new,
+    public static final Block BLOCK_ITEM = register(
+        KeyBlockItems.BLOCK_ITEM_ID, Block::new,
         BlockBehaviour.Properties.of()
-            .mapColor(MapColor.PLANT).replaceable()
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .mapColor(MapColor.COLOR_BLACK)
+            .sound(SoundType.CROP)
             .noCollision()
+            .offsetType(BlockBehaviour.OffsetType.XZ)
+            .pushReaction(PushReaction.POPPED)
             .instabreak()
-            .sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ)
-            .pushReaction(PushReaction.POPPED),
+            .requiresCorrectToolForDrops()
+            .strength(2.0F),
         new Item.Properties()
             .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
