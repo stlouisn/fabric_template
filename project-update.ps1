@@ -363,7 +363,6 @@ function UpdateGradleProperties {
 
     # Build gradle properties
     try {
-        Write-Host
         Write-Host "Combining '$GradleTemplate', 'project-versions.properties', and 'versions/$MinecraftVersion/project-versions.properties' into '$GradleProperties'" -ForegroundColor Yellow
         (Get-Content -Path $GradleTemplate -Raw -ErrorAction Stop).TrimStart().TrimEnd() | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
         Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
