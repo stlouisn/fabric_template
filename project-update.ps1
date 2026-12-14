@@ -46,10 +46,6 @@ function DownloadUpdateScript {
 
 function DownloadProjectFiles {
 
-    # Ensure copilot path exists
-    $CopilotDirectory = "copilot"
-    New-Item -ItemType Directory -Path $CopilotDirectory -Force | Out-Null
-
     # Ensure inspectionProfiles path exists
     $InspectionProfilesDirectory = ".idea/inspectionProfiles"
     New-Item -ItemType Directory -Path $InspectionProfilesDirectory -Force | Out-Null
@@ -71,11 +67,6 @@ function DownloadProjectFiles {
         ".idea\dictionaries\shared.xml"
         ".idea\inspectionProfiles\Project_Default.xml"
         ".idea\betterCommentsSettings.xml"
-        "copilot\coding.md"
-        "copilot\dungeon_config_readme.md"
-        "copilot\efficiency_audit.md"
-        "copilot\generate_javadoc.md"
-        "copilot\update_mod.md"
         ".editorconfig"
         ".gitattributes"
         ".gitignore"
@@ -109,6 +100,27 @@ function DownloadProjectFiles {
 
     # Protect the shared dictionary from accidental edits
     (Get-Item -Path $SharedDictionary).IsReadOnly = $true
+}
+
+function DownloadDocs {
+
+    # Ensure docs path exists
+    $DocsDirectory = "docs"
+    New-Item -ItemType Directory -Path $DocsDirectory -Force | Out-Null
+
+    # Download docs from repository
+    $DocsTreeUrl = "https://api.github.com/repos/$Owner/$Repo/git/trees/${TreeSha}?recursive=1"
+    $DocsTree = Invoke-RestMethod -Uri $DocsTreeUrl -Headers @{ "User-Agent" = "PowerShell" }
+    $DocsPaths = $DocsTree.tree | Where-Object { $_.type -eq "blob" -and $_.path.StartsWith("docs/") } | ForEach-Object { $_.path }
+    foreach ($SourcePath in $DocsPaths) {
+        $DestinationDirectory = Split-Path -Parent $SourcePath
+        if ($DestinationDirectory) {
+            New-Item -ItemType Directory -Path $DestinationDirectory -Force | Out-Null
+        }
+        $EncodedPath = ($SourcePath -split "/" | ForEach-Object { [Uri]::EscapeDataString($_) }) -join "/"
+        Write-Host "Downloading: $SourcePath" -ForegroundColor Gray
+        Invoke-WebRequest -Uri "$BaseRawUrl/$EncodedPath" -OutFile $SourcePath -ErrorAction Stop
+    }
 }
 
 function DownloadAPIFiles {
@@ -410,6 +422,9 @@ if (DownloadUpdateScript) {
 
 # Download template files
 DownloadProjectFiles
+
+# Download docs
+DownloadDocs
 
 # Download API files
 DownloadAPIFiles
