@@ -32,10 +32,12 @@ if (-not (Test-Path $VersionProjectVersions)) {
 # Build gradle properties
 try {
     Write-Host
-    Write-Host "Combining '$(Split-Path -Leaf $GradleTemplate)' and '$(Split-Path -Leaf $ProjectVersions)' into '$(Split-Path -Leaf $GradleProperties)'" -ForegroundColor Yellow
-    Get-Content -Path $GradleTemplate -ErrorAction Stop | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
+    Write-Host "Combining '$(Split-Path -Leaf $GradleTemplate)', '$(Split-Path -Leaf $ProjectVersions)', and 'versions/$MinecraftVersion/$(Split-Path -Leaf $VersionProjectVersions)' into '$(Split-Path -Leaf $GradleProperties)'" -ForegroundColor Yellow
+    (Get-Content -Path $GradleTemplate -Raw -ErrorAction Stop).TrimStart().TrimEnd() | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
     Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
-    Get-Content -Path $ProjectVersions -ErrorAction Stop | Add-Content -Path $GradleProperties -ErrorAction Stop
+    (Get-Content -Path $ProjectVersions -ErrorAction Stop | Select-Object -Skip 2).TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
+    Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
+    (Get-Content -Path $VersionProjectVersions -ErrorAction Stop | Select-Object -Skip 2).TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
 } catch {
     Write-Host
     Write-Host "Failed to generate '$GradleProperties': $_" -ForegroundColor Red
