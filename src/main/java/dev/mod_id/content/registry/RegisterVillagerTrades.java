@@ -13,7 +13,11 @@ public final class RegisterVillagerTrades {
     }
 
     public static void bootstrap(BootstrapContext<VillagerTrade> context) {
-        final VillagerTrade trade = VillagerTrade.builder(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(RegisterItems.PET_CONTRACT, 1), 2, 20, 0.05F).build();
-        context.register(KeyVillagerTrades.SHEPHERD_5_EMERALD_PET_CONTRACT, trade);
+        final VillagerTrade trade = VillagerTrade.builder(new TradeCost(Items.EMERALD, 8), new ItemStackTemplate(Items.DIAMOND_BLOCK, 1), 2, 20, 0.05F).build();
+        context.register(KeyVillagerTrades.VILLAGER_1_TRADE, trade);
+        context.register(KeyVillagerTrades.VILLAGER_2_TRADE, trade);
+        context.register(KeyVillagerTrades.VILLAGER_3_TRADE, trade);
+        context.register(KeyVillagerTrades.VILLAGER_4_TRADE, trade);
+        context.register(KeyVillagerTrades.VILLAGER_5_TRADE, trade);
     }
 }

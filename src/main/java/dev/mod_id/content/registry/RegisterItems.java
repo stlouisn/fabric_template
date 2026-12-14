@@ -12,32 +12,11 @@ import net.minecraft.world.item.equipment.ArmorType;
 
 public final class RegisterItems {
 
-    public static final Item TURTLE_CHESTPLATE = register(
-        KeyItems.TURTLE_CHESTPLATE, Item::new,
+    public static final Item ITEM = register(
+        KeyItems.ITEM_ID, Item::new,
         new Item.Properties()
             .humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.HELMET)
-            .durability(100));
-
-    public static final Item TURTLE_LEGGINGS = register(
-        KeyItems.TURTLE_LEGGINGS, Item::new,
-        new Item.Properties()
-            .humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.HELMET)
-            .durability(25));
-
-    public static final Item TURTLE_BOOTS = register(
-        KeyItems.TURTLE_BOOTS, Item::new,
-        new Item.Properties()
-            .humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.HELMET)
-            .durability(25));
-
-    public static final Item WITHERED_BONE = register(
-        KeyItems.WITHERED_BONE, Item::new,
-        new Item.Properties()
-            .fireResistant());
-
-    public static final Item WITHERED_BONE_MEAL = register(
-        KeyItems.WITHERED_BONE_MEAL, WitheredBoneMealItem::new,
-        new Item.Properties()
+            .durability(100)
             .fireResistant());
 
     public static void init() {

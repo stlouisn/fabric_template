@@ -8,7 +8,7 @@ import net.minecraft.world.damagesource.DamageType;
 public final class RegisterDamageTypes {
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
-        final DamageType damageType = new DamageType(KeyDamageTypes.SPIKED_PALISADE.identifier().toLanguageKey(), DamageScaling.ALWAYS, 0.1F);
-        context.register(KeyDamageTypes.SPIKED_PALISADE, damageType);
+//        final DamageType damageType = new DamageType(KeyDamageTypes.SPIKED_PALISADE.identifier().toLanguageKey(), DamageScaling.ALWAYS, 0.1F);
+//        context.register(KeyDamageTypes.SPIKED_PALISADE, damageType);
     }
 }

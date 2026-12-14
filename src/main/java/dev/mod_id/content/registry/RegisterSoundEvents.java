@@ -8,7 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 
 public final class RegisterSoundEvents {
 
-    public static final SoundEvent PALISADE_CARVE = register(KeySoundEvents.PALISADE_CARVE);
+//    public static final SoundEvent PALISADE_CARVE = register(KeySoundEvents.PALISADE_CARVE);
 
     public static void init() {
     }

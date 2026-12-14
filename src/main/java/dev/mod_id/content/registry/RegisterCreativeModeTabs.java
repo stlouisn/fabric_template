@@ -12,8 +12,6 @@ public final class RegisterCreativeModeTabs {
     }
 
     private static void addCombat(FabricCreativeModeTabOutput output) {
-        output.insertAfter(Items.TURTLE_HELMET, RegisterItems.TURTLE_CHESTPLATE);
-        output.insertAfter(RegisterItems.TURTLE_CHESTPLATE, RegisterItems.TURTLE_LEGGINGS);
-        output.insertAfter(RegisterItems.TURTLE_LEGGINGS, RegisterItems.TURTLE_BOOTS);
+        output.insertAfter(Items.TURTLE_HELMET, RegisterItems.ITEM);
     }
 }
