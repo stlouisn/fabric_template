@@ -82,7 +82,6 @@ function DownloadProjectFiles {
         "project-runClient.ps1"
         "project-runDatagen.ps1"
         "project-runSpotless.ps1"
-        "project-versions.properties"
         "settings.gradle"
     )
 
@@ -96,6 +95,7 @@ function DownloadProjectFiles {
             throw "Script execution stopped due to missing download file."
         }
     }
+
     Write-Host
 
     # Protect the shared dictionary from accidental edits
