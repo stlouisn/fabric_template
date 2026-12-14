@@ -465,17 +465,17 @@ def conditionalModConfigRule = { spec ->
                 def methods = (chain =~ /\.\w+\([^)]*\)/).collect { it.toString() }
                 return indent + prefix + "\n" + methods.collect { indent + indent2 + it }.join("\n") + ";"
             }
-            .replaceAll(/(?m)^([ \t]*)(public static final ConfigEntry<[^>]+>\s+\w+\s*=\s*\w+\.add\w+\()(.+)\)(\s*(?:\.\w+\([^)]*\))*)\s*;[ \t]*$/) { Object[] args ->
+            .replaceAll(/(?s)(?m)^([ \t]*)(public static final ConfigEntry<[^>]+>\s+\w+\s*=\s*\w+\.add\w+\()(.*?)\)(\s*(?:\.\w+\([^)]*\))*)\s*;[ \t]*$/) { Object[] args ->
                 def indent = args[1]
                 def prefix = args[2]
-                def rawArgs = args[3]
+                def rawArgs = args[3].replaceAll(/[\r\n]+[ \t]*/, " ")
                 def chain = args[4].trim()
                 def params = rawArgs.split(/,\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/).toList()
-                def formattedParams = params.collect { indent + indent2 + it }.join(",\n")
+                def formattedParams = params.collect { indent + indent2 + it.trim() }.join(",\n")
                 def result = indent + prefix + "\n" + formattedParams + ")"
                 if (!chain.isEmpty()) {
                     def methods = (chain =~ /\.\w+\([^)]*\)/).collect { it.toString() }
-                    result += "\n" + methods.collect { indent + indent2 + it }.join("\n")
+                    result += "\n" + methods.collect { indent + indent1 + it }.join("\n")
                 }
                 return result + ";"
             }
