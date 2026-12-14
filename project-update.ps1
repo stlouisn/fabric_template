@@ -7,7 +7,7 @@ $Self = Join-Path $PSScriptRoot $ScriptFilename
 # Define repository details
 $Owner  = "stlouisn"
 $Repo   = "fabric_template"
-$Branch = "fabric-26.3"
+$Branch = "master"
 
 # Define gradle properties filenames
 $GradleProperties   = "gradle.properties"
