@@ -10,9 +10,9 @@ $Repo   = "fabric_template"
 $Branch = "fabric-26.3"
 
 # Define gradle properties filenames
+$GradleProperties   = "gradle.properties"
 $GradleTemplate     = "gradle-template.properties"
 $ProjectVersions    = "project-versions.properties"
-$GradleProperties   = "gradle.properties"
 
 # Suppress download progress messages
 $ProgressPreference = 'SilentlyContinue'
@@ -58,11 +58,21 @@ function DownloadProjectFiles {
     $DictionariesDirectory = ".idea/dictionaries"
     New-Item -ItemType Directory -Path $DictionariesDirectory -Force | Out-Null
 
+    # Path to the shared directory
+    $SharedDictionary = ".idea/dictionaries/shared.xml"
+
+    # Allow the shared dictionary to be overwritten
+    if (Test-Path -Path $SharedDictionary) {
+        (Get-Item -Path $SharedDictionary).IsReadOnly = $false
+    }
+
     # List of files to download
     $FilesToDownload = @(
+        ".idea\dictionaries\shared.xml"
         ".idea\inspectionProfiles\Project_Default.xml"
         ".idea\betterCommentsSettings.xml"
         "copilot\coding.md"
+        "copilot\dungeon_config_readme.md"
         "copilot\efficiency_audit.md"
         "copilot\generate_javadoc.md"
         "copilot\update_mod.md"
@@ -75,6 +85,7 @@ function DownloadProjectFiles {
         "gradlew"
         "gradlew.bat"
         "project-build.ps1"
+        "project-deleteTags.ps1"
         "project-fileStructure.ps1"
         "project-genSources.ps1"
         "project-runClient.ps1"
@@ -95,6 +106,9 @@ function DownloadProjectFiles {
         }
     }
     Write-Host
+
+    # Protect the shared dictionary from accidental edits
+    (Get-Item -Path $SharedDictionary).IsReadOnly = $true
 }
 
 function DownloadAPIFiles {
