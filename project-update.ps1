@@ -366,9 +366,9 @@ function UpdateGradleProperties {
         Write-Host "Combining '$GradleTemplate', 'project-versions.properties', and 'versions/$MinecraftVersion/project-versions.properties' into '$GradleProperties'" -ForegroundColor Yellow
         (Get-Content -Path $GradleTemplate -Raw -ErrorAction Stop).TrimStart().TrimEnd() | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
         Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
-        (Invoke-WebRequest -Uri "$BaseRawUrl/project-versions.properties" -ErrorAction Stop | Select-Object -Skip 2).Content.TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
+        (Invoke-WebRequest -Uri "$BaseRawUrl/project-versions.properties" -ErrorAction Stop).Content.TrimStart().TrimEnd()  | Select-Object -Skip 2 | Add-Content -Path $GradleProperties -ErrorAction Stop
         Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
-        (Invoke-WebRequest -Uri "$BaseRawUrl/versions/$MinecraftVersion/project-versions.properties" -ErrorAction Stop | Select-Object -Skip 2).Content.TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
+        (Invoke-WebRequest -Uri "$BaseRawUrl/versions/$MinecraftVersion/project-versions.properties" -ErrorAction Stop).Content.TrimStart().TrimEnd() | Select-Object -Skip 2 | Add-Content -Path $GradleProperties -ErrorAction Stop
     } catch {
         Write-Host
         Write-Host "Failed to generate '$GradleProperties': $_" -ForegroundColor Red
