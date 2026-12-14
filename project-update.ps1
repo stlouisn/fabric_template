@@ -142,6 +142,10 @@ function DownloadAPIFiles {
     $SourceDirectory = "src/main/java/dev/mod_id"
     $DestinationDirectory = "src/main/java/$MavenDomain/$MavenArtifact"
 
+    # Fetch the tree to detect version-specific overrides
+    $TreeUrl = "https://api.github.com/repos/$Owner/$Repo/git/trees/${TreeSha}?recursive=1"
+    $Tree = Invoke-RestMethod -Uri $TreeUrl -Headers @{ "User-Agent" = "PowerShell" }
+
     # List of files to download
     $FilesToDownload = @(
         "Constants.java"
@@ -150,6 +154,10 @@ function DownloadAPIFiles {
     # Download files from repository
     foreach ($File in $FilesToDownload) {
         $SourcePath = "$SourceDirectory/$File"
+        $VersionSourcePath = "versions/$MinecraftVersion/$SourcePath"
+        if ($Tree.tree | Where-Object { $_.type -eq "blob" -and $_.path -eq $VersionSourcePath }) {
+            $SourcePath = $VersionSourcePath
+        }
         $DestinationPath = "$DestinationDirectory/$File"
         Write-Host "Downloading: $File ..." -ForegroundColor Gray
         Invoke-WebRequest -Uri "$BaseRawUrl/$SourcePath" -OutFile $DestinationPath -ErrorAction Stop
@@ -221,9 +229,17 @@ function DownloadDatagenFiles {
     $Tree = Invoke-RestMethod -Uri $TreeUrl -Headers @{ "User-Agent" = "PowerShell" }
     foreach ($Mapping in $FolderMappings) {
         $SourcePrefix = "$($Mapping.Source)/"
-        $Paths = $Tree.tree | Where-Object { $_.type -eq "blob" -and $_.path.StartsWith($SourcePrefix) } | ForEach-Object { $_.path }
+        $VersionSourcePrefix = "versions/$MinecraftVersion/$($Mapping.Source)/"
+        $Paths = $Tree.tree | Where-Object {
+            $_.type -eq "blob" -and ($_.path.StartsWith($SourcePrefix) -or $_.path.StartsWith($VersionSourcePrefix))
+        } | ForEach-Object { $_.path } | Sort-Object
         foreach ($SourcePath in $Paths) {
-            $RelativePath = $SourcePath.Substring($SourcePrefix.Length)
+            if ($SourcePath.StartsWith($VersionSourcePrefix)) {
+                $RelativePath = $SourcePath.Substring($VersionSourcePrefix.Length)
+            }
+            else {
+                $RelativePath = $SourcePath.Substring($SourcePrefix.Length)
+            }
             $DestinationPath = Join-Path $Mapping.Destination $RelativePath
             $DestinationDirectory = Split-Path -Parent $DestinationPath
             New-Item -ItemType Directory -Path $DestinationDirectory -Force | Out-Null
