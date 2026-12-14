@@ -9,8 +9,7 @@ import net.minecraft.world.item.Item;
 public final class TagItems {
 
     // Conventional Tags
-    public static final TagKey<Item> STORAGE_BLOCKS_WITHERED_BONE_MEAL = create("c", "storage_blocks/withered_bone_meal");
-    public static final TagKey<Item> WITHERED_FERTILIZERS = create("c", "withered_fertilizers");
+    public static final TagKey<Block> ITEM = create("c", "storage_blocks/item");
 
     /**
      * Creates an item tag key for the given path.

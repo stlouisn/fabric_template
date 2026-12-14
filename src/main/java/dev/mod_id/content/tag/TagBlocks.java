@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 public final class TagBlocks {
 
     // Conventional Tags
-    public static final TagKey<Block> STORAGE_BLOCKS_WITHERED_BONE_MEAL = create("c", "storage_blocks/withered_bone_meal");
+    public static final TagKey<Block> BLOCK = create("c", "storage_blocks/block");
 
     /**
      * Creates a block tag key for the given path.
