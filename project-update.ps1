@@ -12,7 +12,6 @@ $Branch = "master"
 # Define gradle properties filenames
 $GradleProperties   = "gradle.properties"
 $GradleTemplate     = "gradle-template.properties"
-$ProjectVersions    = "project-versions.properties"
 
 # Suppress download progress messages
 $ProgressPreference = 'SilentlyContinue'
@@ -363,10 +362,13 @@ function UpdateGradleProperties {
 
     # Build gradle properties
     try {
-        Write-Host "Combining '$GradleTemplate' and '$ProjectVersions' into '$GradleProperties'" -ForegroundColor Yellow
-        Get-Content -Path $GradleTemplate -ErrorAction Stop | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
+        Write-Host
+        Write-Host "Combining '$(Split-Path -Leaf $GradleTemplate)', '$(Split-Path -Leaf $ProjectVersions)', and 'versions/$MinecraftVersion/$(Split-Path -Leaf $VersionProjectVersions)' into '$(Split-Path -Leaf $GradleProperties)'" -ForegroundColor Yellow
+        (Get-Content -Path $GradleTemplate -Raw -ErrorAction Stop).TrimStart().TrimEnd() | Set-Content -Path $GradleProperties -Force -ErrorAction Stop
         Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
-        Get-Content -Path $ProjectVersions -ErrorAction Stop | Add-Content -Path $GradleProperties -ErrorAction Stop
+        (Invoke-WebRequest -Uri "$BaseRawUrl/project-versions.properties" -ErrorAction Stop).Content.TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
+        Add-Content -Path $GradleProperties -Value "" -ErrorAction Stop
+        (Invoke-WebRequest -Uri "$BaseRawUrl/versions/$MinecraftVersion/project-versions.properties" -ErrorAction Stop).Content.TrimStart().TrimEnd() | Add-Content -Path $GradleProperties -ErrorAction Stop
     } catch {
         Write-Host
         Write-Host "Failed to generate '$GradleProperties': $_" -ForegroundColor Red
