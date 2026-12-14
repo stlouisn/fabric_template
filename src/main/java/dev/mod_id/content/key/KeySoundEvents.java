@@ -1,14 +1,15 @@
 package dev.mod_id.content.key;
 
+import static dev.mod_id.Constants.MOD_ID;
+import static dev.mod_id.Constants.resourceLocation;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 
-import static dev.mod_id.Constants.resourceLocation;
-
 public class KeySoundEvents {
 
-    public static final ResourceKey<SoundEvent> PALISADE_CARVE = create("item.palisade.carve");
+    public static final ResourceKey<SoundEvent> SOUND_EVENT = create("prefix." + MOD_ID + ".sound_event");
 
     /**
      * Creates a SoundEvent ResourceKey using the mod's resource location for the given path.

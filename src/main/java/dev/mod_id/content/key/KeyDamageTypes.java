@@ -8,7 +8,7 @@ import static dev.mod_id.Constants.resourceLocation;
 
 public class KeyDamageTypes {
 
-    public static final ResourceKey<DamageType> PALISADE = create("palisade");
+    public static final ResourceKey<DamageType> DAMAGE_TYPE = create("damage_type");
 
     /**
      * Creates a DamageType ResourceKey using the mod's resource location for the given path.

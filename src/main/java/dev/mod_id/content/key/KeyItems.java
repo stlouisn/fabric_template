@@ -8,9 +8,7 @@ import net.minecraft.world.item.Item;
 
 public final class KeyItems {
 
-    public static final ResourceKey<Item> TURTLE_CHESTPLATE = create("turtle_chestplate");
-    public static final ResourceKey<Item> TURTLE_LEGGINGS = create("turtle_leggings");
-    public static final ResourceKey<Item> TURTLE_BOOTS = create("turtle_boots");
+    public static final ResourceKey<Item> ITEM = create("item");
 
     /**
      * Creates an Item ResourceKey using the mod's resource location for the given path.

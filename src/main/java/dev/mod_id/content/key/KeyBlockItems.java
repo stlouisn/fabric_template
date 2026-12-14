@@ -6,7 +6,7 @@ import net.minecraft.references.BlockItemId;
 
 public final class KeyBlockItems {
 
-    public static final BlockItemId WITHERED_BONE_BLOCK = create("withered_bone_block");
+    public static final BlockItemId BLOCK_ITEM_ID = create("block_item_id");
 
     /**
      * Creates a BlockItemId using the mod's resource location for the given path.

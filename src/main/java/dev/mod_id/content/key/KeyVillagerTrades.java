@@ -8,7 +8,11 @@ import net.minecraft.world.item.trading.VillagerTrade;
 
 public final class KeyVillagerTrades {
 
-    public static final ResourceKey<VillagerTrade> SHEPHERD_5_EMERALD_PET_CONTRACT = create("shepherd/5/emerald_pet_contract");
+    public static final ResourceKey<VillagerTrade> VILLAGER_1_TRADE = create("villager/1/trade");
+    public static final ResourceKey<VillagerTrade> VILLAGER_2_TRADE = create("villager/2/trade");
+    public static final ResourceKey<VillagerTrade> VILLAGER_3_TRADE = create("villager/3/trade");
+    public static final ResourceKey<VillagerTrade> VILLAGER_4_TRADE = create("villager/4/trade");
+    public static final ResourceKey<VillagerTrade> VILLAGER_5_TRADE = create("villager/5/trade");
 
     /**
      * Creates a VillagerTrade ResourceKey using the mod's resource location for the given path.
