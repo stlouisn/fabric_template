@@ -16,6 +16,19 @@ if (-not (Test-Path $ProjectVersions)) {
     throw "Project versions properties file not found: $ProjectVersions"
 }
 
+# Resolve the Minecraft version
+$MinecraftVersionLine = Get-Content $GradleTemplate | Where-Object { $_ -match '^\s*minecraft_version\s*=' } | Select-Object -First 1
+if (-not $MinecraftVersionLine) {
+    throw "Could not find 'minecraft_version' in $GradleTemplate."
+}
+$MinecraftVersion = ($MinecraftVersionLine -replace '^\s*minecraft_version\s*=\s*', '').Trim()
+
+# Define the version-specific project versions file path
+$VersionProjectVersions = Join-Path $PSScriptRoot "versions\$MinecraftVersion\project-versions.properties"
+if (-not (Test-Path $VersionProjectVersions)) {
+    throw "Version properties file not found: $VersionProjectVersions"
+}
+
 # Build gradle properties
 try {
     Write-Host
