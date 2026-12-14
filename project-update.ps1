@@ -281,6 +281,18 @@ function DownloadDatagenFiles {
     Write-Host
 }
 
+function ExtractMinecraftVersion {
+
+    # Extract minecraft version
+    $MinecraftVersionLine = Get-Content $GradleTemplate |Where-Object { $_ -match '^\s*minecraft_version\s*=' } |Select-Object -First 1
+    if (-not $MinecraftVersionLine) {
+        throw "Could not find 'minecraft_version' in $GradleTemplate."
+    }
+
+    # Return minecraft version
+    return ($MinecraftVersionLine -replace '^\s*minecraft_version\s*=\s*', '').Trim()
+}
+
 function ExtractMavenGroup {
 
     # Extract maven group
@@ -405,6 +417,7 @@ try {
 $BaseRawUrl = "https://raw.githubusercontent.com/$Owner/$Repo/$CommitSha"
 
 # Extract properties
+$MinecraftVersion = ExtractMinecraftVersion
 $MavenGroup = ExtractMavenGroup
 $MavenDomain = ExtractMavenDomain($MavenGroup)
 $MavenArtifact = ExtractMavenArtifact($MavenGroup)
