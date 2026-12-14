@@ -27,18 +27,6 @@
     ],
     "client": [
       "dev.mod_id.client.ModNameClient"
-    ],
-    "modmenu": [
-      "dev.mod_id.config.ModMenuIntegration"
-    ],
-    "jei_mod_plugin": [
-      "dev.mod_id.jei.ModNameJEIPlugin"
-    ],
-    "rrv": [
-      "dev.mod_id.rrv.ModNameRRVServerPlugin"
-    ],
-    "rrv_client": [
-      "dev.mod_id.rrv.ModNameRRVClientPlugin"
     ]
   },
   "accessWidener": "mod_id.accesswidener",
