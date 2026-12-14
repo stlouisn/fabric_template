@@ -120,6 +120,7 @@ function DownloadDocs {
         Write-Host "Downloading: $SourcePath" -ForegroundColor Gray
         Invoke-WebRequest -Uri "$BaseRawUrl/$EncodedPath" -OutFile $SourcePath -ErrorAction Stop
     }
+    Write-Host
 }
 
 function DownloadAPIFiles {
