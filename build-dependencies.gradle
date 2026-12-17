@@ -30,6 +30,11 @@ dependencies {
     implementation("maven.modrinth:dKvj0eNn:${create_version}")
 }
 
+// Create Beta
+dependencies {
+    implementation("curse.maven:create-beta-1868540:${create_beta_file_id}")
+}
+
 // Dungeon Config
 dependencies {
     implementation("curse.maven:dungeon-config-1745540:${dungeon_config_file_id}")
