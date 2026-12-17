@@ -475,7 +475,7 @@ def conditionalModConfigRule = { spec ->
                 def result = indent + prefix + "\n" + formattedParams + ")"
                 if (!chain.isEmpty()) {
                     def methods = (chain =~ /\.\w+\([^)]*\)/).collect { it.toString() }
-                    result += "\n" + methods.collect { indent + indent1 + it }.join("\n")
+                    result += "\n" + methods.collect { indent + indent2 + it }.join("\n")
                 }
                 return result + ";"
             }
