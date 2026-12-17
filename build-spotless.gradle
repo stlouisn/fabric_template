@@ -71,6 +71,15 @@ def conditionalMixinRule = { spec ->
             .replaceAll(/(?m)^([ \t]*)@Unique[ \t]+(@(?:Nullable|NonNull))[ \t]+(default|private|protected|public)\b/, '$1@Unique\n$1$2\n$1$3')
             .replaceAll(/@Unique\s+(default|private|protected|public)/, '@Unique\n' + indent1 + '$1')
             .replaceAll(/(?m)^([ \t]*)@([A-Za-z_$][\w$]*)\([ \t]*\r?\n[ \t]*([^,\r\n]*?)\)[ \t]*$/, '$1@$2($3)')
+            .replaceAll(/(?s)(?m)^([ \t]*)@Mixin\([ \t]*\r?\n[ \t]*([^()]*?)\)[ \t]*(?=\r?\n[ \t]*(?:@[A-Za-z_$][\w$]*(?:\([^)]*\))?[ \t]*\r?\n[ \t]*)*(?:(?:public|protected|private)\s+)?(?:abstract\s+|final\s+)?(?:class|interface|enum|record)\b)/) { Object[] args ->
+                def indent = args[1]
+                def body = args[2].replaceAll(/[\r\n]+[ \t]*/, ' ').trim()
+                return indent + '@Mixin(' + body + ')'
+            }
+            .replaceAll(/(?s)@Local\([ \t]*\r?\n[ \t]*([^()]*?)\)/) { Object[] args ->
+                def body = args[1].replaceAll(/[\r\n]+[ \t]*/, ' ').trim()
+                return '@Local(' + body + ')'
+            }
     }
 }
 
