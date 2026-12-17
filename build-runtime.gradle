@@ -8,6 +8,11 @@ dependencies {
     runtimeOnly("maven.modrinth:dKvj0eNn:${create_version}")
 }
 
+// Create Beta
+dependencies {
+    runtimeOnly("curse.maven:create-beta-1868540:${create_beta_file_id}")
+}
+
 // Diagonal Fences
 dependencies {
     runtimeOnly("maven.modrinth:QAGBst4M:${puzzles_version}")
