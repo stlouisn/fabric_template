@@ -100,7 +100,7 @@ dependencies {
 // Just Enough Items
 if (recipe_viewer == "jei") {
     dependencies {
-        localRuntime("mezz.jei:${jei_artifact}:${jei_version}")
+        localRuntime("mezz.jei:${jei_artifact}-fabric:${jei_version}")
         localRuntime("maven.modrinth:7tEfOcA7:${jei_config}")
         localRuntime("maven.modrinth:BOHUKqOz:${jei_config_gui}")
     }
