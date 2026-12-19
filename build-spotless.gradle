@@ -414,16 +414,86 @@ def conditionalRegisterConfiguredFeaturesRule = { spec ->
         if (!text.contains("class RegisterConfiguredFeatures")) {
             return text
         }
-        text
-            .replaceAll(/(?m)^([ \t]*)(FeatureUtils\.register\()(.*?)(\);)/) { Object[] args ->
-                def baseIndent = args[1]
-                def methodSignature = args[2]
-                def rawParams = args[3].replaceAll(/\s*\n\s*/, " ")
-                def suffix = args[4]
-                def splitParams = rawParams.split(/,(?![^\(]*\))/)
-                def formattedParams = splitParams.collect { it.trim() }.join(",\n" + baseIndent + indent1)
-                return baseIndent + methodSignature + "\n" + baseIndent + indent1 + formattedParams + suffix
+        def callNames = [
+            "List.of",
+            "new GeodeBlockSettings",
+            "new GeodeLayerSettings",
+            "new GeodeCrackSettings",
+            "new GeodeFeature"
+        ]
+        def result = text
+        callNames.each { callName ->
+            def out = new StringBuilder()
+            int i = 0
+            while (i < result.length()) {
+                int idx = result.indexOf(callName + "(", i)
+                if (idx < 0) {
+                    out.append(result.substring(i))
+                    break
+                }
+                int lineStart = result.lastIndexOf('\n', idx) + 1
+                def indent = ""
+                int k = lineStart
+                while (k < result.length() && (result.charAt(k) == (char) ' ' || result.charAt(k) == (char) '\t')) {
+                    indent += result.charAt(k)
+                    k++
+                }
+                int parenStart = idx + callName.length()
+                int depth = 0
+                int parenEnd = -1
+                for (int j = parenStart; j < result.length(); j++) {
+                    char c = result.charAt(j)
+                    if (c == (char) '(') depth++
+                    else if (c == (char) ')') {
+                        depth--
+                        if (depth == 0) {
+                            parenEnd = j
+                            break
+                        }
+                    }
+                }
+                if (parenEnd < 0) {
+                    out.append(result.substring(i))
+                    break
+                }
+                def inner = result.substring(parenStart + 1, parenEnd)
+                def args = []
+                int d = 0
+                int argStart = 0
+                for (int j = 0; j < inner.length(); j++) {
+                    char c = inner.charAt(j)
+                    if (c == (char) '(') d++
+                    else if (c == (char) ')') d--
+                    else if (c == (char) ',' && d == 0) {
+                        args.add(inner.substring(argStart, j).trim())
+                        argStart = j + 1
+                    }
+                }
+                def last = inner.substring(argStart).trim()
+                if (!last.isEmpty()) {
+                    args.add(last)
+                }
+                out.append(result.substring(i, idx))
+                out.append(callName).append("(")
+                if (args.size() <= 1) {
+                    out.append(inner)
+                    out.append(")")
+                } else {
+                    def argIndent = indent + indent1
+                    args.eachWithIndex { arg, argIndex ->
+                        out.append("\n").append(argIndent).append(arg)
+                        if (argIndex < args.size() - 1) {
+                            out.append(",")
+                        } else {
+                            out.append(")")
+                        }
+                    }
+                }
+                i = parenEnd + 1
             }
+            result = out.toString()
+        }
+        return result
     }
 }
 
