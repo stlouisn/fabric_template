@@ -416,6 +416,10 @@ def conditionalRegisterConfiguredFeaturesRule = { spec ->
         }
         def callNames = [
             "List.of",
+            "new CypressTrunkPlacer",
+            "new CypressFoliagePlacer",
+            "new TwoLayersFeatureSize",
+            "new TreeFeature.Builder",
             "new GeodeBlockSettings",
             "new GeodeLayerSettings",
             "new GeodeCrackSettings",
@@ -494,6 +498,17 @@ def conditionalRegisterConfiguredFeaturesRule = { spec ->
             result = out.toString()
         }
         return result
+            .replaceAll(/(?m)^([ \t]*)(.*?WeightedList\.<[^;]*?>builder\(\))(.*?)(\.build\(\);)[ \t]*$/) { Object[] args ->
+                def indent = args[1]
+                def prefix = args[2]
+                def chain = args[3]
+                def suffix = args[4]
+                def parts = (chain =~ /\.add\((?:[^()]|\([^()]*\))*\)/).collect { it.toString() }
+                if (parts.isEmpty()) {
+                    return args[0]
+                }
+                return indent + prefix + "\n" + parts.collect { indent + indent1 + it }.join("\n") + "\n" + indent + indent1 + suffix
+            }
     }
 }
 
@@ -502,7 +517,7 @@ def conditionalRegisterPlacedFeaturesRule = { spec ->
         if (!text.contains("class RegisterPlacedFeatures")) {
             return text
         }
-        text
+        return text
             .replaceAll(/(?m)^([ \t]*)(PlacementUtils\.register\()(.*?)(\);)/) { Object[] args ->
                 def baseIndent = args[1]
                 def methodSignature = args[2]
@@ -511,6 +526,17 @@ def conditionalRegisterPlacedFeaturesRule = { spec ->
                 def splitParams = rawParams.split(/,(?![^\(]*\))/)
                 def formattedParams = splitParams.collect { it.trim() }.join(",\n" + baseIndent + indent1)
                 return baseIndent + methodSignature + "\n" + baseIndent + indent1 + formattedParams + suffix
+            }
+            .replaceAll(/(?m)^([ \t]*)(.*?WeightedList\.<[^;]*?>builder\(\))(.*?)(\.build\(\);)[ \t]*$/) { Object[] args ->
+                def indent = args[1]
+                def prefix = args[2]
+                def chain = args[3]
+                def suffix = args[4]
+                def parts = (chain =~ /\.add\((?:[^()]|\([^()]*\))*\)/).collect { it.toString() }
+                if (parts.isEmpty()) {
+                    return args[0]
+                }
+                return indent + prefix + "\n" + parts.collect { indent + indent1 + it }.join("\n") + "\n" + indent + indent1 + suffix
             }
     }
 }
