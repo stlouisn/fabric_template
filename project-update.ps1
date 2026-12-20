@@ -412,6 +412,14 @@ function UpdateGradleWrapper {
 # Forcefully terminate all java.exe processes silently
 Stop-Process -Name "java" -Force -ErrorAction SilentlyContinue
 
+# Extract properties
+$MinecraftVersion = ExtractMinecraftVersion
+$MavenGroup = ExtractMavenGroup
+$MavenDomain = ExtractMavenDomain $MavenGroup
+$MavenArtifact = ExtractMavenArtifact $MavenGroup
+$ModId = ExtractModId
+$ModName = ExtractModName
+
 Write-Host
 Write-Host "Updating '$ModName' project..." -ForegroundColor Cyan
 Write-Host
@@ -433,14 +441,6 @@ try {
 
 # Base URL for GitHub raw content
 $BaseRawUrl = "https://raw.githubusercontent.com/$Owner/$Repo/$CommitSha"
-
-# Extract properties
-$MinecraftVersion = ExtractMinecraftVersion
-$MavenGroup = ExtractMavenGroup
-$MavenDomain = ExtractMavenDomain($MavenGroup)
-$MavenArtifact = ExtractMavenArtifact($MavenGroup)
-$ModId = ExtractModId
-$ModName = ExtractModName
 
 Write-Host
 Write-Host "Downloading files..." -ForegroundColor Yellow
