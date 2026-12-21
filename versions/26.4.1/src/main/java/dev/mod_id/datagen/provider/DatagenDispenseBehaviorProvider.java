@@ -1,8 +1,8 @@
-package dev.better_withered_mobs.datagen.provider;
+package dev.mod_id.datagen.provider;
 
-import dev.better_withered_mobs.content.dispenser.WitheredBoneMealDispenseBehavior;
-import dev.better_withered_mobs.content.key.KeyDispenseBehaviors;
-import dev.better_withered_mobs.datagen.builder.DatagenDispenseBehaviorBuilder;
+import dev.mod_id.content.dispenser.WitheredBoneMealDispenseBehavior;
+import dev.mod_id.content.key.KeyDispenseBehaviors;
+import dev.mod_id.datagen.builder.DatagenDispenseBehaviorBuilder;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;

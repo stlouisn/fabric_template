@@ -1,4 +1,4 @@
-package dev.better_withered_mobs.datagen.builder;
+package dev.mod_id.datagen.builder;
 
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
