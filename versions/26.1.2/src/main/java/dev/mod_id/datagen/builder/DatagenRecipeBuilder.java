@@ -1,8 +1,8 @@
-package dev.nimble.datagen.builder;
+package dev.mod_id.datagen.builder;
 
-import static dev.nimble.Constants.MOD_ID;
+import static dev.mod_id.Constants.MOD_ID;
 
-import dev.nimble.datagen.util.ItemUtils;
+import dev.mod_id.datagen.util.ItemUtils;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashSet;

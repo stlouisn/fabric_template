@@ -1,6 +1,6 @@
-package dev.nimble.datagen.builder;
+package dev.mod_id.datagen.builder;
 
-import static dev.nimble.Constants.resourceLocation;
+import static dev.mod_id.Constants.resourceLocation;
 import static net.minecraft.advancements.criterion.InventoryChangeTrigger.TriggerInstance.hasItems;
 
 import java.util.concurrent.CompletableFuture;

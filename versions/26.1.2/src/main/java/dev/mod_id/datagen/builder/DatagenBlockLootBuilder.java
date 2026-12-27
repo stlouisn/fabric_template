@@ -1,8 +1,8 @@
-package dev.nimble.datagen.builder;
+package dev.mod_id.datagen.builder;
 
-import static dev.nimble.Constants.resourceLocation;
+import static dev.mod_id.Constants.resourceLocation;
 
-import dev.nimble.datagen.util.BlockUtils;
+import dev.mod_id.datagen.util.BlockUtils;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
@@ -62,13 +62,7 @@ public abstract class DatagenBlockLootBuilder extends FabricBlockLootSubProvider
     }
 
     protected void createGeodeClusterDrop(Block original, Item drop) {
-        final LootTable.Builder builder = this.createSilkTouchDispatchTable(original, LootItem.lootTableItem(drop)
-                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4)))
-                .apply(ApplyBonusCount.addOreBonusCount(this.registriesFuture.join().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
-            .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(this.registriesFuture.join().lookupOrThrow(Registries.ITEM), ItemTags.CLUSTER_MAX_HARVESTABLES)))
-            .otherwise(this.applyExplosionDecay(original, LootItem.lootTableItem(drop)
-                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2))))))
-            .setRandomSequence(getLootTableIdentifier(original));
+        final LootTable.Builder builder = this.createSilkTouchDispatchTable(original, LootItem.lootTableItem(drop).apply(SetItemCountFunction.setCount(ConstantValue.exactly(4))).apply(ApplyBonusCount.addOreBonusCount(this.registriesFuture.join().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(this.registriesFuture.join().lookupOrThrow(Registries.ITEM), ItemTags.CLUSTER_MAX_HARVESTABLES))).otherwise(this.applyExplosionDecay(original, LootItem.lootTableItem(drop).apply(SetItemCountFunction.setCount(ConstantValue.exactly(2)))))).setRandomSequence(getLootTableIdentifier(original));
         this.add(original, builder);
     }
 
