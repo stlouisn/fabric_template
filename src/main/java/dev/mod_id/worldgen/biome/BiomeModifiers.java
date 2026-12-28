@@ -1,6 +1,6 @@
 package dev.mod_id.worldgen.biome;
 
-//import dev.mod_id.worldgen.feature.RegisterPlacedFeatures;
+import dev.mod_id.worldgen.feature.RegisterPlacedFeatures;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;

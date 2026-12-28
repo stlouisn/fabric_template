@@ -24,7 +24,7 @@ public final class RegisterPlacedFeatures {
     /**
      * Registers the rose quartz geode placed feature.
      */
-//    private static void placeRoseQuartzGeode(BootstrapContext<PlacedFeature> registry, HolderGetter<Feature> features) {
+    private static void placeRoseQuartzGeode(BootstrapContext<PlacedFeature> registry, HolderGetter<Feature> features) {
 //        PlacementUtils.register(
 //            registry,
 //            KeyPlacedFeatures.ROSE_QUARTZ_GEODE,
@@ -34,5 +34,5 @@ public final class RegisterPlacedFeatures {
 //            HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(75),
 //                VerticalAnchor.absolute(105)),
 //            BiomeFilter.biome());
-//    }
+    }
 }

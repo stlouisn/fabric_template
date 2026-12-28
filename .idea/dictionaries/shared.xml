@@ -2,34 +2,67 @@
   <dictionary name="shared">
     <words>
       <w>Dfabric</w>
+      <w>JSpecify</w>
       <w>ageable</w>
+      <w>audaki</w>
+      <w>blaze3d</w>
       <w>bonemeal</w>
+      <w>bonemealed</w>
       <w>bonemealing</w>
       <w>clinit</w>
       <w>compostables</w>
       <w>cookingtime</w>
+      <w>critereon</w>
+      <w>datafix</w>
       <w>datagen</w>
+      <w>datagened</w>
       <w>diffplug</w>
+      <w>dispension</w>
       <w>dungeonconfig</w>
+      <w>dyable</w>
+      <w>dyables</w>
+      <w>ecologics</w>
       <w>enchantability</w>
+      <w>enderdragon</w>
+      <w>enderpearl</w>
       <w>entrypoints</w>
+      <w>equippable</w>
+      <w>examplemod</w>
+      <w>eyeblossom</w>
       <w>fabricloader</w>
+      <w>fabrishot</w>
+      <w>farlands</w>
       <w>firstperson</w>
       <w>instabreak</w>
+      <w>itemstack</w>
       <w>jvmargs</w>
       <w>lapis</w>
+      <w>leashable</w>
+      <w>lerped</w>
+      <w>lerps</w>
+      <w>lithostitched</w>
+      <w>mcfunctions</w>
       <w>midnightconfig</w>
       <w>midnightlib</w>
       <w>minecraft</w>
       <w>mixinextras</w>
+      <w>modders</w>
       <w>modmenu</w>
       <w>modrinth</w>
+      <w>multidraw</w>
+      <w>nbts</w>
       <w>nerf</w>
       <w>netherite</w>
       <w>netherrack</w>
+      <w>overlayed</w>
+      <w>piglin</w>
+      <w>renderdoc</w>
+      <w>renderpearl</w>
       <w>resizer</w>
+      <w>reticle</w>
       <w>righthand</w>
       <w>scute</w>
+      <w>skybox</w>
       <w>smeltables</w>
       <w>strippables</w>
       <w>thirdperson</w>

@@ -385,4 +385,4 @@ Mod Menu and NeoForge's Mods list need no registration. Dungeon Config adds a Co
 - **`get()` is cheap and thread-safe.** Call it where you need the value rather than caching it, so live changes, sync and restart holds all apply.
 - **Use `onSaved`** for anything derived from config values: lookup sets, parsed registries and the like.
 - **Downloads are SSRF-safe.** Links to backgrounds, music and colours can't reach private, loopback or link-local addresses, including through redirects or DNS rebinding.
-- **Every public class has javadoc with usage examples**, so your IDE's quick docs are a good second reference to this page.
+- **Every public class has Javadoc with usage examples**, so your IDE's quick docs are a good second reference to this page.
