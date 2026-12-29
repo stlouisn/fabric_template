@@ -184,6 +184,22 @@ public abstract class DatagenRecipeBuilder extends RecipeProvider {
             .save(recipeOutput);
     }
 
+    protected void createPolishedBlockRecipe(ItemLike input, ItemLike result) {
+        createPolishedBlockRecipe(input, result, RecipeCategory.BUILDING_BLOCKS);
+    }
+
+    protected void createPolishedBlockRecipe(ItemLike input, ItemLike result, RecipeCategory recipeCategory) {
+        final RecipeOutput recipeOutput = getModLoadConditions(input, result);
+        final String recipeGroup = getItemName(result);
+        shaped(recipeCategory, result, 4)
+            .define('#', input)
+            .pattern("##")
+            .pattern("##")
+            .group(recipeGroup)
+            .unlockedBy(getHasName(input), has(input))
+            .save(recipeOutput);
+    }
+
     protected void createOneToOneConversion(ItemLike input, ItemLike result) {
         createOneToOneConversion(input, result, RecipeCategory.MISC);
     }
